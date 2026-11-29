@@ -61,7 +61,6 @@ code, pre, .mono {
   text-align: left;
 }
 
-/* ===== Topbar ===== */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   background: rgba(15,20,32,.92);
@@ -80,7 +79,6 @@ code, pre, .mono {
 .progress-bar { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width .5s ease; }
 
-/* ===== Layout ===== */
 .layout { max-width: 1200px; margin: 0 auto; display: flex; gap: 24px; padding: 24px 20px 80px; align-items: flex-start; }
 
 .sidebar {
@@ -111,13 +109,11 @@ code, pre, .mono {
 
 .content { flex: 1; min-width: 0; }
 
-/* ===== Hero ===== */
 .hero { background: linear-gradient(135deg, var(--panel), var(--panel2)); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
 .hero h2 { margin-bottom: 10px; font-size: 1.6rem; }
 .hero p { color: var(--muted); margin-bottom: 10px; }
 .hero-hint { color: var(--accent) !important; font-weight: 700; }
 
-/* ===== Lesson ===== */
 .lesson { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
 .lesson h2.lesson-title { font-size: 1.5rem; margin-bottom: 6px; }
 .lesson .lesson-sub { color: var(--muted); margin-bottom: 22px; font-size: .95rem; }
@@ -133,10 +129,10 @@ pre {
   border-radius: 12px; padding: 16px 18px; margin: 12px 0 18px;
   overflow-x: auto; font-size: .9rem; line-height: 1.7;
 }
-pre .c { color: #5b6b8c; }          /* comment */
-pre .k { color: var(--accent); }    /* keyword */
-pre .s { color: var(--green); }     /* string */
-pre .n { color: var(--amber); }     /* number */
+pre .c { color: #5b6b8c; }
+pre .k { color: var(--accent); }
+pre .s { color: var(--green); }
+pre .n { color: var(--amber); }
 
 .note {
   background: rgba(77,163,255,.08); border: 1px solid rgba(77,163,255,.35);
@@ -151,7 +147,6 @@ table.demo th, table.demo td { border: 1px solid var(--border); padding: 6px 14p
 table.demo th { background: var(--panel2); color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 
-/* ===== Quiz ===== */
 .quiz-box, .exercise-box {
   margin-top: 30px; border: 1px solid var(--border); border-radius: 14px;
   padding: 20px; background: var(--panel2);
@@ -181,7 +176,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 }
 .quiz-result.show { display: block; background: rgba(46,204,113,.1); border: 1px solid var(--green); color: #8deab5; }
 
-/* ===== Exercises ===== */
 .exercise { margin: 16px 0; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
 .exercise .task { font-weight: 700; margin-bottom: 10px; }
 .solution-toggle {
@@ -195,7 +189,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 .solution pre { margin-bottom: 6px; }
 .solution .why { color: var(--muted); font-size: .88rem; }
 
-/* ===== Lesson nav buttons ===== */
 .lesson-nav { display: flex; justify-content: space-between; margin-top: 34px; gap: 12px; }
 .lesson-nav button {
   padding: 11px 22px; border-radius: 10px; border: 1px solid var(--border);
@@ -214,7 +207,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 }
 .complete-badge.show { display: block; }
 
-/* ===== Mobile ===== */
 .menu-toggle {
   display: none; position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 60;
   padding: 12px 20px; border-radius: 99px; border: none;
@@ -243,7 +235,6 @@ textarea{width:100%;background:#040913;color:#d6e6ff;border:1px solid var(--bord
 footer a{color:var(--accent)}
 .content,.lesson{max-width:100%}.content{width:100%}pre{max-width:100%}.lesson p,.lesson li,.opt{overflow-wrap:anywhere}.lesson table{max-width:100%}
 
-/* SAMS-MIS visual language: ink-black surfaces, blue glass and quiet geometry. */
 :root{--bg:#06070a;--panel:#0a0c12;--panel2:#101522;--border:rgba(255,255,255,.10);--text:#f5f7fa;--muted:#98a1b3;--accent:#3b82f6;--accent2:#7aa7ff;--code-bg:#070a11}
 body{position:relative;isolation:isolate;background-image:radial-gradient(820px 420px at 50% -12%,rgba(59,130,246,.20),transparent 68%),radial-gradient(560px 340px at 88% 8%,rgba(139,92,246,.10),transparent 70%),radial-gradient(560px 340px at 8% 22%,rgba(56,189,248,.08),transparent 70%);background-attachment:fixed}
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 360px at 50% -10%,rgba(59,130,246,.11),transparent 70%)}
@@ -275,7 +266,6 @@ pre,textarea{border-color:rgba(255,255,255,.12);background:#070a11}pre .k{color:
 .cta{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:12px;box-shadow:0 8px 30px rgba(59,130,246,.2)}
 footer{position:relative;border-top:1px solid rgba(255,255,255,.08);padding-top:24px!important}
 
-/* Ahmed's contact footer */
 .contact-footer{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;padding:24px 16px 8px;border-top:1px solid rgba(255,255,255,.10);text-align:center;color:var(--muted)}
 .contact-footer .contact-name{color:var(--text);font-size:1.1rem;font-weight:800;letter-spacing:.01em}
 .contact-footer .contact-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
@@ -332,7 +322,7 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.08);padding-top:
 <button class="menu-toggle" id="menu-toggle">☰ الدروس</button>
 
 <script>window.TRAINING_SQL="PRAGMA foreign_keys = ON;\nCREATE TABLE departments(dept_name TEXT PRIMARY KEY,manager TEXT,budget REAL);\nINSERT INTO departments VALUES ('Sales','Hossam',500000),('IT','Rania',900000),('HR','Dina',200000);\nCREATE TABLE employees(id INTEGER PRIMARY KEY,name TEXT,department TEXT REFERENCES departments(dept_name),salary REAL,city TEXT,hire_date TEXT);\nINSERT INTO employees VALUES (1,'Ahmed','Sales',8000,'Cairo','2021-03-15'),(2,'Sara','IT',15000,'Alexandria','2020-07-01'),(3,'Omar','Sales',6500,'Cairo','2022-01-20'),(4,'Mona','HR',7000,'Giza','2019-11-05'),(5,'Khaled','IT',12000,'Cairo','2021-06-30');\nCREATE TABLE sales(order_id INTEGER PRIMARY KEY,order_date TEXT,product_name TEXT,category TEXT,city TEXT,customer TEXT,revenue REAL);\nINSERT INTO sales VALUES\n(1,'2025-01-03','Laptop','Tech','Cairo','Aya',12000),\n(2,'2025-01-15','Chair','Furniture','Giza','Ali',2000),\n(3,'2025-01-21','Mouse','Tech','Cairo','Omar',500),\n(4,'2025-02-05','Laptop','Tech','Alexandria','Mona',13000),\n(5,'2025-02-14','Desk','Furniture','Cairo','Aya',4000),\n(6,'2025-02-25','Chair','Furniture','Giza','Ali',2000),\n(7,'2025-03-04','Mouse','Tech','Cairo','Sara',600),\n(8,'2025-03-11','Laptop','Tech','Alexandria','Mona',12500),\n(9,'2025-03-18','Desk','Furniture','Giza','Omar',4500),\n(10,'2025-04-02','Chair','Furniture','Cairo','Sara',2200),\n(11,'2025-04-09','Mouse','Tech','Cairo','Aya',700),\n(12,'2025-04-25','Desk','Furniture','Alexandria','Mona',5000);\n";</script><script>
-/* Curriculum part 1: intro, SELECT, WHERE */
+
 var CURRICULUM = window.CURRICULUM || [];
 
 CURRICULUM.push(
@@ -502,7 +492,7 @@ CURRICULUM.push(
 
 </script>
 <script>
-/* Curriculum part 2: ORDER BY/LIMIT, aggregates, GROUP BY */
+
 CURRICULUM.push(
 {
   id: 'orderby',
@@ -651,7 +641,7 @@ CURRICULUM.push(
 
 </script>
 <script>
-/* Curriculum part 3: JOINs, subqueries */
+
 CURRICULUM.push(
 {
   id: 'joins',
@@ -754,7 +744,7 @@ CURRICULUM.push(
 
 </script>
 <script>
-/* Curriculum part 4: window functions, capstone project */
+
 CURRICULUM.push(
 {
   id: 'window',
@@ -873,7 +863,7 @@ CURRICULUM.push(
 
 </script>
 <script>
-/* Additional foundations and advanced practice, SQLite dialect. */
+
 (function(){
 function lesson(id,nav,subtitle,blocks,quiz,exercises){return {id,nav,title:nav,subtitle,blocks,quiz,exercises};}
 const p=text=>({type:'p',text}), h=text=>({type:'h',text}), c=sql=>({type:'code',sql}), q=(text,opts,answer,explain)=>({q:text,options:opts.map(text=>({text})),answer,explain}), ex=(task,sql,why)=>({task,sql,why});
@@ -911,7 +901,7 @@ CURRICULUM.forEach((l,i)=>{l.title=l.title.replace(/^الدرس \d+: /,'');l.tit
 
 </script>
 <script>
-/* المستوى المتقدم: CTE متقدمة، دوال نافذة أعمق، وتحسين الاستعلامات */
+
 (function(){
 const p=text=>({type:'p',text}), h=text=>({type:'h',text}), c=sql=>({type:'code',sql}), n=text=>({type:'note',text}), q=(text,opts,answer,explain)=>({q:text,options:opts.map(text=>({text})),answer,explain}), ex=(task,sql,why)=>({task,sql,why});
 const adv1={id:'adv-cte',nav:'⭐ متقدم: CTE متقدمة و Recursive',subtitle:'قسّم الاستعلامات الكبيرة لخطوات واضحة، وولّد بيانات من العدم',blocks:[
@@ -985,7 +975,7 @@ CURRICULUM.forEach((l,i)=>{l.title=l.title.replace(/^الدرس \d+: /,'');l.tit
 })();
 </script>
 <script>
-/* Quiz volume pass: merge explained questions by lesson id until each has 6 */
+
 (function(){
 var EXTRA={
 'intro':[
@@ -1358,13 +1348,12 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
 
 </script>
 <script>
-/* SQL من الصفر : rendering engine + progress tracking */
+
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'sql-zero-hero-progress-v1';
 
-  /* Quiz option shuffle: deterministic per question so answer positions are not predictable. Migrates saved picks once. */
   (function () {
     var POS = /(اختيار|خيار)\S*\s+(الأول|التاني|التالت)|الأولى|التانية|التالتة|الثانية|الثالثة/;
     function hs(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
@@ -1412,7 +1401,7 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
           return p;
         }
       }
-    } catch (e) { /* corrupted storage -> start fresh */ }
+    } catch (e) {  }
     return { answers: {}, done: {} };
   }
 
@@ -1422,13 +1411,11 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
 
   var progress = loadProgress();
 
-  /* ---------- helpers ---------- */
   function esc(s) {
     return String(s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  /* very small SQL highlighter: comments, strings, numbers, keywords */
   var KEYWORDS = ['SELECT','DISTINCT','FROM','WHERE','AND','OR','NOT','IN','BETWEEN','LIKE','IS','NULL','ORDER','BY','ASC','DESC','LIMIT','OFFSET','AS','COUNT','SUM','AVG','MIN','MAX','GROUP','HAVING','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','CROSS','ON','UNION','ALL','CASE','WHEN','THEN','ELSE','END','INSERT','INTO','VALUES','UPDATE','SET','DELETE','CREATE','TABLE','PRIMARY','KEY','FOREIGN','REFERENCES','OVER','PARTITION','ROW_NUMBER','RANK','DENSE_RANK','LAG','LEAD','EXISTS','ANY','COALESCE','CAST','ROUND','UPPER','LOWER','LENGTH','CONCAT','DATE','NOW','WITH'];
   var KW_RE = new RegExp('\\b(' + KEYWORDS.join('|') + ')\\b', 'gi');
 
@@ -1450,13 +1437,12 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
   }
 
   function renderInline(text) {
-    /* `code` spans inside normal text */
+
     return esc(text).replace(/`([^`]+)`/g, function (_, c) {
       return '<span class="kw">' + c + '</span>';
     });
   }
 
-  /* ---------- progress ---------- */
   function totalLessons() { return CURRICULUM.length; }
   function doneCount() {
     var n = 0;
@@ -1474,7 +1460,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     });
   }
 
-  /* ---------- nav ---------- */
   function buildNav() {
     var nav = document.getElementById('nav');
     nav.innerHTML = '';
@@ -1493,7 +1478,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     });
   }
 
-  /* ---------- lesson rendering ---------- */
   function renderBlocks(blocks) {
     var html = '';
     blocks.forEach(function (b) {
@@ -1557,7 +1541,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  /* ---------- quiz ---------- */
   function buildQuiz(lesson) {
     var qsHost = document.getElementById('quiz-qs');
     lesson.quiz.forEach(function (q, qi) {
@@ -1631,7 +1614,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     }
   }
 
-  /* ---------- exercises ---------- */
   function buildExercises(lesson) {
     var host = document.getElementById('exs');
     lesson.exercises.forEach(function (ex, i) {
@@ -1654,7 +1636,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     });
   }
 
-  /* ---------- reset + menu ---------- */
   document.getElementById('reset-btn').addEventListener('click', function () {
     if (confirm('متأكد إنك عايز تمسح كل تقدمك وتبدأ من الأول؟')) {
       progress = { answers: {}, done: {} };
@@ -1669,7 +1650,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
     document.getElementById('sidebar').classList.toggle('open');
   });
 
-  /* ---------- boot ---------- */
   buildNav();
   refreshProgressUI();
 })();
@@ -1677,18 +1657,6 @@ for(var i=0;i<c.length;i++){var e=EXTRA[c[i].id];if(e){var need=6-(c[i].quiz||[]
 </script>
 <script>
 
-// We are modularizing this manually because the current modularize setting in Emscripten has some issues:
-// https://github.com/kripken/emscripten/issues/5820
-// In addition, When you use emcc's modularization, it still expects to export a global object called `Module`,
-// which is able to be used/called before the WASM is loaded.
-// The modularization below exports a promise that loads and resolves to the actual sql.js module.
-// That way, this module can't be used before the WASM is finished loading.
-
-// We are going to define a function that a user will call to start loading initializing our Sql.js library
-// However, that function might be called multiple times, and on subsequent calls, we don't actually want it to instantiate a new instance of the Module
-// Instead, we want to return the previously loaded module
-
-// TODO: Make this not declare a global if used in the browser
 var initSqlJsPromise = undefined;
 
 var initSqlJs = function (moduleConfig) {
@@ -1696,23 +1664,11 @@ var initSqlJs = function (moduleConfig) {
     if (initSqlJsPromise){
       return initSqlJsPromise;
     }
-    // If we're here, we've never called this function before
+
     initSqlJsPromise = new Promise(function (resolveModule, reject) {
 
-        // We are modularizing this manually because the current modularize setting in Emscripten has some issues:
-        // https://github.com/kripken/emscripten/issues/5820
-
-        // The way to affect the loading of emcc compiled modules is to create a variable called `Module` and add
-        // properties to it, like `preRun`, `postRun`, etc
-        // We are using that to get notified when the WASM has finished loading.
-        // Only then will we return our promise
-
-        // If they passed in a moduleConfig object, use that
-        // Otherwise, initialize Module to the empty object
         var Module = typeof moduleConfig !== 'undefined' ? moduleConfig : {};
 
-        // EMCC only allows for a single onAbort function (not an array of functions)
-        // So if the user defined their own onAbort function, we remember it and call it
         var originalOnAbortFunction = Module['onAbort'];
         Module['onAbort'] = function (errorThatCausedAbort) {
             reject(new Error(errorThatCausedAbort));
@@ -1723,30 +1679,12 @@ var initSqlJs = function (moduleConfig) {
 
         Module['postRun'] = Module['postRun'] || [];
         Module['postRun'].push(function () {
-            // When Emscripted calls postRun, this promise resolves with the built Module
+
             resolveModule(Module);
         });
 
-        // There is a section of code in the emcc-generated code below that looks like this:
-        // (Note that this is lowercase `module`)
-        // if (typeof module !== 'undefined') {
-        //     module['exports'] = Module;
-        // }
-        // When that runs, it's going to overwrite our own modularization export efforts in shell-post.js!
-        // The only way to tell emcc not to emit it is to pass the MODULARIZE=1 or MODULARIZE_INSTANCE=1 flags,
-        // but that carries with it additional unnecessary baggage/bugs we don't want either.
-        // So, we have three options:
-        // 1) We undefine `module`
-        // 2) We remember what `module['exports']` was at the beginning of this function and we restore it later
-        // 3) We write a script to remove those lines of code as part of the Make process.
-        //
-        // Since those are the only lines of code that care about module, we will undefine it. It's the most straightforward
-        // of the options, and has the side effect of reducing emcc's efforts to modify the module if its output were to change in the future.
-        // That's a nice side effect since we're handling the modularization efforts ourselves
         module = undefined;
 
-        // The emcc-generated code and shell-post.js code goes below,
-        // meaning that all of it runs inside of this promise. If anything throws an exception, our promise will abort
 var k;k||=typeof Module !== 'undefined' ? Module : {};
 var aa=!!globalThis.window,ba=!!globalThis.WorkerGlobalScope,da=globalThis.process?.versions?.node&&globalThis.process?.type!="renderer",ea={SQLITE_ABORT:4,SQLITE_ABORT_ROLLBACK:516,SQLITE_ACCESS_EXISTS:0,SQLITE_ACCESS_READ:2,SQLITE_ACCESS_READWRITE:1,SQLITE_ALTER_TABLE:26,SQLITE_ANALYZE:28,SQLITE_ANY:5,SQLITE_ATTACH:24,SQLITE_AUTH:23,SQLITE_AUTH_USER:279,SQLITE_BLOB:4,SQLITE_BUSY:5,SQLITE_BUSY_RECOVERY:261,SQLITE_BUSY_SNAPSHOT:517,SQLITE_BUSY_TIMEOUT:773,SQLITE_CANTOPEN:14,SQLITE_CANTOPEN_CONVPATH:1038,
 SQLITE_CANTOPEN_DIRTYWAL:1294,SQLITE_CANTOPEN_FULLPATH:782,SQLITE_CANTOPEN_ISDIR:526,SQLITE_CANTOPEN_NOTEMPDIR:270,SQLITE_CANTOPEN_SYMLINK:1550,SQLITE_CARRAY_BLOB:4,SQLITE_CARRAY_DOUBLE:2,SQLITE_CARRAY_INT32:0,SQLITE_CARRAY_INT64:1,SQLITE_CARRAY_TEXT:3,SQLITE_CHECKPOINT_FULL:1,SQLITE_CHECKPOINT_NOOP:-1,SQLITE_CHECKPOINT_PASSIVE:0,SQLITE_CHECKPOINT_RESTART:2,SQLITE_CHECKPOINT_TRUNCATE:3,SQLITE_CONFIG_COVERING_INDEX_SCAN:20,SQLITE_CONFIG_GETMALLOC:5,SQLITE_CONFIG_GETMUTEX:11,SQLITE_CONFIG_GETPCACHE:15,
@@ -1868,19 +1806,15 @@ c.ga;k._sqlite3_value_double=c.ha;k._sqlite3_value_int=c.ia;k._sqlite3_value_typ
 c.ya;k._sqlite3_bind_int=c.za;k._sqlite3_bind_int64=c.Aa;k._sqlite3_bind_text=c.Ba;k._sqlite3_bind_parameter_index=c.Ca;k._sqlite3_sql=c.Da;k._sqlite3_normalized_sql=c.Ea;k._sqlite3_changes=c.Fa;k._sqlite3_close_v2=c.Ga;k._sqlite3_create_function_v2=c.Ha;k._sqlite3_update_hook=c.Ia;k._sqlite3_extended_errcode=c.Ja;k._sqlite3_open=c.Ka;ha=k._malloc=c.La;ja=k._free=c.Ma;k._RegisterExtensionFunctions=c.Na;lb=c.Oa;kd=c.Pa;sa=c.Qa;pa=c.Ra;qa=c.Sa;Ja=c.O;Z=c.Q;Ia();return nd}var b={a:ld},d=k.instantiateWasm;
 if(d)return new Promise(c=>{d(b,e=>c(a(e)))});Sa??=k.locateFile?k.locateFile("sql-wasm.wasm",ya):ya+"sql-wasm.wasm";return function(c){return a(c.instance)}(await Xa(b))})().then(()=>md());
 
-
-        // The shell-pre.js and emcc-generated code goes above
         return Module;
-    }); // The end of the promise being returned
+    });
 
   return initSqlJsPromise;
-} // The end of our initSqlJs function
+}
 
-// This bit below is copied almost exactly from what you get when you use the MODULARIZE=1 flag with emcc
-// However, we don't want to use the emcc modularization. See shell-pre.js
 if (typeof exports === 'object' && typeof module === 'object'){
     module.exports = initSqlJs;
-    // This will allow the module to be used in ES6 or CommonJS
+
     module.exports.default = initSqlJs;
 }
 else if (typeof define === 'function' && define['amd']) {
@@ -1912,7 +1846,7 @@ document.getElementById('run-sql').onclick=async()=>{
 })();
 
 </script>
-<script>/* standalone waw: Cairo draws a lone و like a Latin g next to Latin words, so render it with Noto Sans Arabic */
+<script>
 (function(){if(window.__waw)return;window.__waw=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&display=swap';document.head.appendChild(l);var st=document.createElement('style');st.textContent=".w{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif!important;font-weight:600}";document.head.appendChild(st)}catch(e){}
 var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1,INPUT:1};
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}
