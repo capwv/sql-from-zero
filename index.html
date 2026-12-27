@@ -1416,6 +1416,139 @@ CURRICULUM.push(
   ]
 },
 {
+  id: 'schema',
+  nav: 'اقرا مخطط قاعدة بيانات مش بتاعتك',
+  title: 'الدرس 18: اقرا مخطط قاعدة بيانات مش بتاعتك',
+  subtitle: 'أول يوم في شغل جديد: محدش هيديك شرح للجداول، هتقراها بنفسك',
+  blocks: [
+    { type: 'p', text: 'في الكورس ده إنت عارف الجداول لأننا عملناها مع بعض. في الشغل الحقيقي هتفتح قاعدة بيانات فيها 40 جدول، وأسماء إنجليزية مختصرة، ومحدش هيفضى يشرحلك. أول مهارة إذن مش كتابة استعلام، دي قراءة المخطط: إيه الجداول، وإيه الأعمدة، وإيه معنى الصف الواحد (الحبيبة أو grain).' },
+    { type: 'h', text: 'اعرف الجداول اللي عندك' },
+    { type: 'code', sql: '-- SQLite: قايمة الجداول\nSELECT name FROM sqlite_master\nWHERE type = \'table\';\n\n-- PostgreSQL / MySQL\nSELECT table_name FROM information_schema.tables\nWHERE table_schema = \'public\';' },
+    { type: 'p', text: 'في معملنا النتيجة 3 صفوف: departments و employees و sales. أي قاعدة بيانات هتفتحها، أول أمر هو ده.' },
+    { type: 'h', text: 'اعرف أعمدة كل جدول' },
+    { type: 'code', sql: '-- SQLite\nPRAGMA table_info(sales);\n\n-- PostgreSQL / MySQL\nSELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_name = \'sales\';' },
+    { type: 'p', text: 'النتيجة بتقولك اسم كل عمود ونوعه وهل هو المفتاح الأساسي (pk = 1). في جدول sales: order_id هو المفتاح، والباقي نصوص وأرقام، و revenue نوعه REAL.' },
+    { type: 'h', text: 'شوف عينة صفوف قبل ما تكتب أي حاجة' },
+    { type: 'code', sql: 'SELECT * FROM sales LIMIT 3;' },
+    { type: 'p', text: 'العينة بتوريك شكل القيم فعلاً: التاريخ مكتوب نص بصيغة 2025-01-03، والمدينة نص، والإيراد رقم. دي معلومة حرجة: لو التاريخ نص، المقارنة والتجميع بالشهور محتاجين strftime مش عمليات تاريخ عادية.' },
+    { type: 'h', text: 'اعرف حجم الداتا ومداها' },
+    { type: 'code', sql: 'SELECT COUNT(*) AS rows_total,\n       COUNT(DISTINCT order_id) AS distinct_ids,\n       MIN(order_date) AS first_day,\n       MAX(order_date) AS last_day\nFROM sales;' },
+    { type: 'p', text: 'النتيجة: 12 صف، و 12 رقم طلب مختلف، من 2025-01-03 لـ 2025-04-25. الرقمين الأولانيين متساويين معناها مفيش تكرار في المفتاح، وده اللي بيخليك تثق في أي SUM بعده.' },
+    { type: 'note', text: 'أهم سؤال قبل أي استعلام: الصف الواحد في الجدول ده معناه إيه؟ في sales: صف = طلب واحد. في employees: صف = موظف. لو غلطت في ده، كل الأرقام اللي بعده غلط مهما كتبت SQL صح.' },
+    { type: 'note', warn: true, text: 'متعتمدش على SELECT * لوحدها عشان تفهم جدول كبير: هتجيب 5000 صف ومش هتعرف حاجة. LIMIT 5 مع PRAGMA table_info أسرع وأوضح.' }
+  ],
+  quiz: [
+    { q: 'عايز تعرف أعمدة جدول sales وأنواعها في SQLite. أنهي أمر؟', options: [
+      { text: 'PRAGMA table_info(sales);', mono: true },
+      { text: 'SELECT * FROM sales;', mono: true },
+      { text: 'DESCRIBE sales;', mono: true }
+    ], answer: 0, explain: 'PRAGMA table_info هو أمر SQLite للمخطط. DESCRIBE مش موجود في SQLite (موجود في MySQL)، و SELECT * بتوريك القيم مش تعريف الأعمدة.' },
+    { q: 'COUNT(*) = 12 و COUNT(DISTINCT order_id) = 12. يعني إيه؟', options: [
+      { text: 'فيه 12 صف ومفيش تكرار في رقم الطلب' },
+      { text: 'الجدول فاضي' },
+      { text: 'فيه صفوف مكررة' }
+    ], answer: 0, explain: 'لو فيه تكرار، عدد الصفوف يبقى أكبر من عدد الأرقام المختلفة. التساوي معناه إن order_id مفتاح فعلاً.' },
+    { q: 'ليه بنشوف عينة صفوف قبل كتابة الاستعلام؟', options: [
+      { text: 'عشان نعرف شكل القيم الفعلي (تاريخ نص مثلاً) ومعنى الصف' },
+      { text: 'عشان نسرع قاعدة البيانات' },
+      { text: 'مش مهمة، الأفضل نكتب الاستعلام فوراً' }
+    ], answer: 0, explain: 'شكل القيم بيحدد نوع المعادلات: تاريخ مخزن كنص بيتجمع بـ strftime، وده اللي بيمنع أخطاء صامتة.' }
+  ],
+  exercises: [
+    { task: 'اعرف الجداول الموجودة، وبعدها أعمدة employees وأنواعها', sql: "SELECT name FROM sqlite_master WHERE type = 'table';\nPRAGMA table_info(employees);", why: 'الخطوتين دول أول حاجة تعملها في أي قاعدة بيانات جديدة: إيه اللي موجود، وكل جدول متكوّن من إيه.' },
+    { task: 'اعرف عدد صفوف جدول employees ومدى تواريخ التعيين', hint: 'COUNT و MIN و MAX على hire_date', sql: 'SELECT COUNT(*) AS people,\n       MIN(hire_date) AS first_hire,\n       MAX(hire_date) AS last_hire\nFROM employees;', why: 'المدى بيقولك الداتا بتغطي أنهي فترة: لو آخر تعيين 2022 وإنت في 2026، يبقى الجدول مش محدّث.' }
+  ]
+},
+{
+  id: 'reports',
+  nav: 'استعلامات بشكل تقرير',
+  title: 'الدرس 19: استعلامات بشكل تقرير: شهور وجدول متقاطع',
+  subtitle: 'الرقم اللي مش متقسم على شهور ولا فئات مش بيرد على سؤال حد',
+  blocks: [
+    { type: 'p', text: 'الاستعلام اللي بيرجع رقم واحد (إجمالي الإيراد 59000) إجابة على سؤال محدش سأله. اللي بيسأل عايز يعرف: الشهور شكلها إيه؟ أنهي فئة بتكبر؟ إحنا أحسن من الشهر اللي فات ولا لأ؟ دي الاستعلامات اللي بتتحول لتقرير.' },
+    { type: 'h', text: 'الشهور من عمود تاريخ نصي' },
+    { type: 'p', text: 'تاريخنا مخزن كنص بصيغة YYYY-MM-DD، فبنقطع أول 7 حروف بـ strftime. في PostgreSQL بنستخدم date_trunc، وفي MySQL بنستخدم DATE_FORMAT.' },
+    { type: 'code', sql: "SELECT strftime('%Y-%m', order_date) AS month,\n       SUM(revenue) AS revenue,\n       COUNT(*) AS orders\nFROM sales\nGROUP BY 1\nORDER BY 1;" },
+    { type: 'p', text: 'النتيجة 4 صفوف: يناير 14500 من 3 طلبات، فبراير 19000، مارس 17600، أبريل 7900. لاحظ إن عدد الطلبات ثابت 3 في كل شهر، ومع ذلك الإيراد اتغير: الفرق في قيمة الطلبات مش في عددها.' },
+    { type: 'h', text: 'الجدول المتقاطع: فئة × شهر' },
+    { type: 'p', text: 'التقرير اللي بيعجب المدير: صف لكل فئة وعمود لكل شهر. مفيش أمر خاص في SQL بيعمل ده، بتعمله بـ CASE جوه SUM.' },
+    { type: 'code', sql: "SELECT category,\n       SUM(CASE WHEN strftime('%m', order_date) = '01' THEN revenue ELSE 0 END) AS jan,\n       SUM(CASE WHEN strftime('%m', order_date) = '02' THEN revenue ELSE 0 END) AS feb,\n       SUM(CASE WHEN strftime('%m', order_date) = '03' THEN revenue ELSE 0 END) AS mar,\n       SUM(CASE WHEN strftime('%m', order_date) = '04' THEN revenue ELSE 0 END) AS apr\nFROM sales\nGROUP BY category;" },
+    { type: 'p', text: 'النتيجة: Furniture بـ 2000 و 6000 و 4500 و 7200، و Tech بـ 12500 و 13000 و 13100 و 700. من الجدول ده بس تقدر تقول حاجة مهمة: Tech كان بيجيب 13 ألف في الشهر وبقى 700 في أبريل، وده انهيار محتاج سؤال، مش رقم يعدي.' },
+    { type: 'h', text: 'مقارنة بالفترة اللي فاتت' },
+    { type: 'code', sql: "WITH m AS (\n  SELECT strftime('%Y-%m', order_date) AS mon, SUM(revenue) AS r\n  FROM sales GROUP BY 1\n)\nSELECT mon, r,\n       LAG(r) OVER (ORDER BY mon) AS prev,\n       r - LAG(r) OVER (ORDER BY mon) AS diff\nFROM m\nORDER BY mon;" },
+    { type: 'p', text: 'النتيجة: فبراير +4500 عن يناير، مارس -1400، وأبريل -9700. الصف الأول (يناير) ليه NULL في prev، وده طبيعي: مفيش شهر قبله في الداتا.' },
+    { type: 'note', text: 'الفرق مهم أكتر من الرقم نفسه: إيراد 17600 لوحده مش بيقول حاجة، لكن "نزل 1400 عن فبراير" بيقول. أي تقرير بتعمله، ضيف عمود الفرق أو النسبة.' },
+    { type: 'note', warn: true, text: 'استعلامات الشهور دي بتشتغل على تاريخ نصي بصيغة ISO. لو التاريخ مخزن بصيغة مختلفة (03/01/2025 مثلاً)، strftime هترجع NULL من غير رسالة خطأ. جرّب على عينة الأول.' }
+  ],
+  quiz: [
+    { q: 'عايز تجميع الإيراد شهر بشهر والتاريخ مخزن كنص YYYY-MM-DD', options: [
+      { text: "GROUP BY strftime('%Y-%m', order_date)", mono: true },
+      { text: 'GROUP BY order_date', mono: true },
+      { text: 'GROUP BY MONTH(order_date)', mono: true }
+    ], answer: 0, explain: 'strftime بتقطع الشهر من النص. GROUP BY order_date بيجمع لكل يوم لوحده، و MONTH() مش موجودة في SQLite.' },
+    { q: 'إيه الطريقة الصح لعمل أعمدة شهر في تقرير فئة × شهر؟', options: [
+      { text: 'SUM(CASE WHEN month = ... THEN revenue ELSE 0 END) لكل شهر', mono: true },
+      { text: 'SELECT * والعميل يفلتر', mono: true },
+      { text: 'PIVOT في SQLite', mono: true }
+    ], answer: 0, explain: 'الجدول المتقاطع في SQL بيتعمل بـ CASE جوه دالة تجميعية. PIVOT موجود في SQL Server مش في SQLite.' },
+    { q: 'LAG(r) OVER (ORDER BY mon) بترجع إيه في أول صف؟', options: [
+      { text: 'صفر' },
+      { text: 'NULL، لأن مفيش صف قبله' },
+      { text: 'قيمة آخر صف' }
+    ], answer: 1, explain: 'LAG بتقرا الصف اللي قبله؛ أول صف مالوش سابق فبترجع NULL. لو عايز قيمة بديلة استخدم COALESCE أو LAG(r, 1, 0).' }
+  ],
+  exercises: [
+    { task: 'اعمل تقرير الإيراد شهر بشهر مع عدد الطلبات', sql: "SELECT strftime('%Y-%m', order_date) AS month,\n       SUM(revenue) AS revenue,\n       COUNT(*) AS orders\nFROM sales\nGROUP BY 1\nORDER BY 1;", why: 'ده الشكل اللي بيتحول لرسمة خط في Excel أو Power BI: عمود للفترة وعمود للقيمة.' },
+    { task: 'اعمل جدول متقاطع للفئات على الشهور الأربعة', hint: 'CASE جوه SUM، و GROUP BY category', sql: "SELECT category,\n       SUM(CASE WHEN strftime('%m', order_date) = '01' THEN revenue ELSE 0 END) AS jan,\n       SUM(CASE WHEN strftime('%m', order_date) = '02' THEN revenue ELSE 0 END) AS feb,\n       SUM(CASE WHEN strftime('%m', order_date) = '03' THEN revenue ELSE 0 END) AS mar,\n       SUM(CASE WHEN strftime('%m', order_date) = '04' THEN revenue ELSE 0 END) AS apr\nFROM sales\nGROUP BY category;", why: 'قارن صف Tech: 13100 في مارس و 700 في أبريل. الجدول المتقاطع بيخلي الانهيار باين في لمحة، وده اللي بيولد السؤال الصح.' }
+  ]
+},
+{
+  id: 'quality',
+  nav: 'فحص جودة الداتا',
+  title: 'الدرس 20: فحص جودة الداتا قبل ما تحلل',
+  subtitle: 'لو المفتاح مكرر أو فيه صف يتيم، كل مجموع بعده غلط',
+  blocks: [
+    { type: 'p', text: 'قبل أي تحليل، اسأل أربع أسئلة عن الداتا نفسها: فيه تكرار في المفتاح؟ فيه صفوف بتشاور على حاجة مش موجودة؟ فيه NULL في عمود بيدخل في الحساب؟ وإجمالي الجدول مطابق للرقم اللي المفروض يكون؟ دي أسئلة بتتجاوب بـ SQL في دقيقة، وبتمنع تقرير غلط بيتبعت لمدير.' },
+    { type: 'h', text: '1. التكرار في المفتاح' },
+    { type: 'code', sql: 'SELECT order_id, COUNT(*) AS c\nFROM sales\nGROUP BY order_id\nHAVING COUNT(*) > 1;' },
+    { type: 'p', text: 'على داتا المعمل النتيجة فاضية: مفيش تكرار، وده الرد المطمّن. عشان تشوف شكل المشكلة، اعمل نسخة فيها تكرار مقصود جوه الاستعلام نفسه:' },
+    { type: 'code', sql: "WITH messy AS (\n  SELECT * FROM sales\n  UNION ALL\n  SELECT * FROM sales WHERE order_id IN (3, 7)\n)\nSELECT order_id, COUNT(*) AS c\nFROM messy\nGROUP BY order_id\nHAVING COUNT(*) > 1;" },
+    { type: 'p', text: 'النتيجة صفين: الطلب 3 والطلب 7، كل واحد متكرر مرتين. لو جمعت الإيراد على النسخة دي هتلاقيه أكبر من الحقيقة، ومحدش هيعرف ليه.' },
+    { type: 'h', text: '2. الصفوف اليتيمة (بتشاور على أب مش موجود)' },
+    { type: 'code', sql: "WITH emp AS (\n  SELECT * FROM employees\n  UNION ALL\n  SELECT 99, 'Nour', 'Finance', 9000, 'Cairo', '2024-01-01'\n)\nSELECT e.name, e.department\nFROM emp e\nLEFT JOIN departments d ON e.department = d.dept_name\nWHERE d.dept_name IS NULL;" },
+    { type: 'p', text: 'النتيجة: Nour وقسمه Finance. الموظف موجود والقسم مش موجود في جدول الأقسام، فلو عملت تقرير "مرتبات لكل قسم" بـ INNER JOIN، هتخسر Nour من التقرير من غير ما حد ينتبه.' },
+    { type: 'h', text: '3. القيم الفاضية' },
+    { type: 'code', sql: 'SELECT COUNT(*) AS rows_total,\n       COUNT(city) AS city_filled,\n       COUNT(*) - COUNT(city) AS city_missing\nFROM sales;' },
+    { type: 'p', text: 'النتيجة 12 و 12 و 0: مفيش مدينة فاضية هنا. لكن الفرق بين COUNT(*) و COUNT(عمود) هو اللي بيكشف الفاضي في أي جدول: COUNT(عمود) مبتعدش NULL، و SUM بتتجاهله برضه، فالمتوسط بيتحسب على صفوف أقل من اللي إنت فاكره.' },
+    { type: 'h', text: '4. مطابقة الإجمالي' },
+    { type: 'code', sql: 'SELECT (SELECT SUM(revenue) FROM sales) AS sales_total,\n       (SELECT SUM(budget) FROM departments) AS budget_total,\n       (SELECT SUM(revenue) FROM sales) - 59000 AS check_diff;' },
+    { type: 'p', text: 'الإيراد 59000، والميزانية الكلية للأقسام 1600000، والفرق عن الرقم المعروف صفر. خلية التحقق دي هي اللي بتخليك تسلّم رقم وإنت مطمن، مش رقم شكله سليم.' },
+    { type: 'note', text: 'اعمل الأربع فحوصات دي كاستعلام واحد أو أربعة في ملف، وخليهم عادة قبل أي تحليل. دقيقتين قبل التحليل بيوفروا ساعة تصحيح بعد ما التقرير يطلع.' },
+    { type: 'note', warn: true, text: 'التكرار مش دايماً غلط: لو المفتاح مركب (طلب + منتج) فالتكرار في عمود واحد طبيعي. اسأل عن الحبيبة الأول، وبعدها اكتب GROUP BY على المفتاح الصح.' }
+  ],
+  quiz: [
+    { q: 'إزاي تكشف تكرار في order_id؟', options: [
+      { text: 'GROUP BY order_id HAVING COUNT(*) > 1', mono: true },
+      { text: 'ORDER BY order_id DESC', mono: true },
+      { text: 'SELECT DISTINCT order_id', mono: true }
+    ], answer: 0, explain: 'التجميع على المفتاح مع شرط على العد هو اللي بيوريك المفاتيح المتكررة. DISTINCT بيخفي التكرار مش بيوضحه.' },
+    { q: 'موظف قسمه مش موجود في جدول الأقسام. إزاي تلاقيه؟', options: [
+      { text: 'LEFT JOIN departments WHERE d.dept_name IS NULL', mono: true },
+      { text: 'INNER JOIN departments', mono: true },
+      { text: 'WHERE department = NULL', mono: true }
+    ], answer: 0, explain: 'LEFT JOIN بيرجع كل الموظفين، والشرط على NULL بيكشف اللي ملوش أب. INNER JOIN بيخفيه، و = NULL مش بتشتغل في SQL (لازم IS NULL).' },
+    { q: 'COUNT(*) = 12 و COUNT(city) = 10. يعني إيه؟', options: [
+      { text: 'فيه صفين مدينة فاضية (NULL)' },
+      { text: 'فيه صفين متكررين' },
+      { text: 'الجدول فيه 10 صفوف بس' }
+    ], answer: 0, explain: 'COUNT(عمود) بتتجاهل NULL. الفرق بين الاتنين هو عدد القيم الفاضية في العمود ده.' }
+  ],
+  exercises: [
+    { task: 'افحص تكرار أرقام الطلبات على نسخة فيها تكرار مقصود', hint: 'UNION ALL لإضافة صفوف مكررة، وبعدها GROUP BY HAVING', sql: "WITH messy AS (\n  SELECT * FROM sales\n  UNION ALL\n  SELECT * FROM sales WHERE order_id IN (3, 7)\n)\nSELECT order_id, COUNT(*) AS c\nFROM messy\nGROUP BY order_id\nHAVING COUNT(*) > 1;", why: 'الطلبين 3 و 7 هيرجعوا بعدد 2. على الداتا الأصلية الاستعلام بيرجع فاضي، وده الرد الصح: مفيش تكرار.' },
+    { task: 'اطلع مرتبات كل قسم، وتأكد إن مجموعها يساوي مجموع مرتبات الموظفين', hint: 'GROUP BY على departments مع LEFT JOIN، وبعدها استعلام تحقق', sql: "SELECT d.dept_name, COUNT(e.id) AS people, SUM(e.salary) AS payroll\nFROM departments d\nLEFT JOIN employees e ON e.department = d.dept_name\nGROUP BY d.dept_name;\n\n-- التحقق: مجموع المرتبات من الجدولين\nSELECT (SELECT SUM(salary) FROM employees) AS emp_total,\n       (SELECT SUM(payroll) FROM (\n          SELECT SUM(e.salary) AS payroll\n          FROM departments d LEFT JOIN employees e ON e.department = d.dept_name\n          GROUP BY d.dept_name)) AS by_dept_total;", why: 'النتيجة: HR 7000، IT 27000، Sales 14500، والمجموع 48500 في الحالتين. لو الرقمين اختلفوا، يبقى فيه موظف مش تابع لقسم موجود.' }
+  ]
+},
+{
   id: 'capstone',
   nav: '🏆 المشروع النهائي',
   title: 'الدرس 10: المشروع النهائي : حلل بيانات حقيقية وارفعها GitHub',
