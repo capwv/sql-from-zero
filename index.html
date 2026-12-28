@@ -1549,6 +1549,153 @@ CURRICULUM.push(
   ]
 },
 {
+  id: 'traps',
+  nav: 'ليه الرقم طلع غلط؟',
+  title: 'الدرس 15: ليه الرقم طلع غلط؟ خمس فخاخ بترجع إجابة معقولة',
+  subtitle: 'الاستعلام اللي بيرجع رسالة خطأ بيهديك، اللي بيرجع رقم غلط بيكسر شغلك',
+  blocks: [
+    { type: 'p', text: 'أغلب أخطاء SQL مش أخطاء كتابة، هي أخطاء معنى: الاستعلام بيشتغل ويرجع رقم، والرقم غلط. الفخاخ الخمسة دي هي اللي بتتكرر في الشغل الحقيقي، وكلها بترجع إجابة معقولة الشكل. اتعلمها مرة وهتعرف تمسكها في أي استعلام تشوفه.' },
+    { type: 'h', text: 'الفخ الأول: JOIN بيضاعف الصفوف' },
+    { type: 'p', text: 'لو الجدول اللي بتعمله JOIN فيه تكرار في المفتاح اللي بتربط بيه، كل صف في الجدول التاني بيتكرر بعده، والمجموع بيتضاعف. الإجمالي الحقيقي 59000، شوف بقى:' },
+    { type: 'code', sql: "WITH tags AS (\n  SELECT 'Tech' AS category\n  UNION ALL SELECT 'Tech'\n)\nSELECT SUM(s.revenue) AS inflated\nFROM sales s\nJOIN tags t ON s.category = t.category;" },
+    { type: 'p', text: 'النتيجة 78600 بدل 59000. الغلط مرتين في نفس الوقت: صفوف Tech اتعدت مرتين، وصفوف Furniture اختفت لأنها ملقيتش لها match في tags. قبل ما تجمع بعد أي JOIN، اسأل: الصف اللي في الجدول التاني واحد ولا كتير؟' },
+    { type: 'h', text: 'الفخ التاني: الفلترة قبل التجميع بدل بعده' },
+    { type: 'code', sql: 'SELECT category, SUM(revenue) AS total\nFROM sales\nWHERE revenue > 5000\nGROUP BY category;' },
+    { type: 'p', text: 'النتيجة Tech بـ 37500 وبس. ده مش إجمالي حاجة: الـ WHERE شالت الصفوف الصغيرة قبل التجميع، فمبقاش عندنا Furniture خالص. لو السؤال "الفئات اللي إجماليها أكبر من X" فالفلتر مكانه HAVING بعد GROUP BY، مش WHERE.' },
+    { type: 'h', text: 'الفخ التالت: NOT IN مع NULL' },
+    { type: 'code', sql: "WITH emp AS (\n  SELECT * FROM employees\n  UNION ALL SELECT 99, 'Nour', 'Finance', 9000, 'Cairo', '2024-01-01'\n), d AS (\n  SELECT dept_name FROM departments\n  UNION ALL SELECT NULL\n)\nSELECT name FROM emp\nWHERE department NOT IN (SELECT dept_name FROM d);" },
+    { type: 'p', text: 'النتيجة فاضية، مع إن Nour قسمه Finance ومش موجود في القايمة. السبب: NULL في القايمة بتخلي NOT IN ترجع "غير معروف" لكل الصفوف، فالفلتر بيرمي كل حاجة. البديل الآمن:' },
+    { type: 'code', sql: "WITH emp AS (\n  SELECT * FROM employees\n  UNION ALL SELECT 99, 'Nour', 'Finance', 9000, 'Cairo', '2024-01-01'\n)\nSELECT e.name FROM emp e\nWHERE NOT EXISTS (\n  SELECT 1 FROM departments d WHERE d.dept_name = e.department\n);" },
+    { type: 'p', text: 'دلوقتي النتيجة Nour. قاعدة: مع NOT IN، أي احتمال NULL في القايمة بيقلب المعنى. استخدم NOT EXISTS.' },
+    { type: 'h', text: 'الفخ الرابع: القسمة الصحيحة' },
+    { type: 'code', sql: 'SELECT 5/2 AS int_div, 5.0/2 AS real_div, ROUND(5.0/2, 2) AS rounded;' },
+    { type: 'p', text: 'النتيجة: 2 و 2.5 و 2.5. لو قسومت عددين صحيحين (عدد الطلبات على عدد العملاء مثلاً)، النتيجة بتتقطع وتفقد الكسر من غير رسالة. الحل: اضرب في 1.0 أو استخدم CAST، وبعدها ROUND.' },
+    { type: 'h', text: 'الفخ الخامس: فلتر بيغيّر السؤال مش الإجابة' },
+    { type: 'code', sql: "SELECT SUM(revenue) AS q1 FROM sales\nWHERE order_date BETWEEN '2025-01-01' AND '2025-03-31';" },
+    { type: 'p', text: 'ده 51100: الربع الأول كامل. لو ضفت شرط مدينة، الرقم ينزل لـ 17100، وده مش "نفس الرقم بشكل أدق" لكن سؤال تاني خالص: إيراد القاهرة في الربع الأول. قبل ما تضيف أي شرط، اسأل: ده تقييد على نفس السؤال ولا سؤال جديد؟' },
+    { type: 'note', text: 'نصيحة عملية: أي رقم مش متوقع، اختبره على أصغر مجموعة ممكنة. خد 3 صفوف، احسبهم بإيدك، وشوف الاستعلام بيرجع نفس الرقم. لو اختلف، الفخ في الاستعلام مش في البيانات.' },
+    { type: 'note', warn: true, text: 'فخ سادس صامت: BETWEEN مع تواريخ نصية بيقارن أبجدياً. لو التاريخ مخزن بصيغة غير ISO، المقارنة بتبقى غلط من غير رسالة. تأكد من الصيغة الأول.' }
+  ],
+  quiz: [
+    { q: 'JOIN مع جدول فيه صف مكرر في عمود الربط. إيه اللي بيحصل للمجموع؟', options: [
+      { text: 'بيفضل زي ما هو' },
+      { text: 'بيزيد لأن صفوف الجدول الأول بتتكرر، وممكن صفوف تانية تختفي' },
+      { text: 'بيقل' }
+    ], answer: 1, explain: 'التكرار في طرف الربط بيولّد صفوف زيادة، والمجموع بيتضاعف. ولو الربط INNER، الصفوف اللي ملهاش match بتختفي كمان.' },
+    { q: 'عايز الفئات اللي إجماليها أكبر من 10000. الفلتر فين؟', options: [
+      { text: 'WHERE SUM(revenue) > 10000', mono: true },
+      { text: 'HAVING SUM(revenue) > 10000', mono: true },
+      { text: 'في ORDER BY', mono: true }
+    ], answer: 1, explain: 'شرط على نتيجة تجميع لازم يكون بعد التجميع: HAVING. WHERE بتشتغل على الصفوف قبل التجميع.' },
+    { q: 'ليه NOT IN ممكن ترجع نتيجة فاضية مع إن فيه صفوف فعلاً مش موجودة؟', options: [
+      { text: 'لأن NULL في القايمة بيخلي المقارنة غير معروفة لكل الصفوف' },
+      { text: 'لأن NOT IN أبطأ من NOT EXISTS' },
+      { text: 'لأن SQLite مش بتدعم NOT IN' }
+    ], answer: 0, explain: 'NOT IN بتتقارن بكل عنصر؛ لو فيه NULL واحد، نتيجة المقارنة معاه NULL، والفلتر بيرمي الصف. NOT EXISTS بتتجنب المشكلة دي.' }
+  ],
+  exercises: [
+    { task: 'شغّل الفخ الأول والتالت، وقارن بالرقم الصح', sql: "WITH tags AS (SELECT 'Tech' AS category UNION ALL SELECT 'Tech')\nSELECT SUM(s.revenue) AS inflated\nFROM sales s JOIN tags t ON s.category = t.category;\n\n-- الصح\nSELECT SUM(revenue) AS correct FROM sales;", why: '78600 ضد 59000. نفس الداتا ونفس عمود الجمع، والفرق كله في JOIN واحد. ده اللي بيخلي الفخ خطير: مفيش رسالة خطأ.' },
+    { task: 'اكتب استعلام يجيب الموظفين اللي قسمهم مش موجود في جدول الأقسام، بطريقتين', hint: 'NOT IN مقابل NOT EXISTS، مع NULL في القايمة', sql: "WITH emp AS (\n  SELECT * FROM employees\n  UNION ALL SELECT 99, 'Nour', 'Finance', 9000, 'Cairo', '2024-01-01'\n), d AS (\n  SELECT dept_name FROM departments UNION ALL SELECT NULL\n)\nSELECT name FROM emp WHERE department NOT IN (SELECT dept_name FROM d);\n\n-- الصح\nWITH emp AS (\n  SELECT * FROM employees\n  UNION ALL SELECT 99, 'Nour', 'Finance', 9000, 'Cairo', '2024-01-01'\n)\nSELECT e.name FROM emp e\nWHERE NOT EXISTS (SELECT 1 FROM departments d WHERE d.dept_name = e.department);", why: 'الأول بيرجع فاضي والتاني بيرجع Nour. الفرق مش في المنطق اللي في دماغك، في طريقة تعامل SQL مع NULL.' }
+  ]
+},
+{
+  id: 'sets',
+  nav: 'INTERSECT و EXCEPT',
+  title: 'الدرس 16: INTERSECT و EXCEPT: إيه اللي في قايمة ومش في التانية',
+  subtitle: 'سؤال المطابقة في SQL مش UNION، هو EXCEPT',
+  blocks: [
+    { type: 'p', text: 'في Excel عملت مطابقة قايمتين بـ COUNTIF و VLOOKUP. في SQL نفس الشغل بيتم بأوامر المجموعات: UNION بضم، INTERSECT بياخد المشترك، EXCEPT بياخد اللي في الأولى ومش في التانية. الفرق إن EXCEPT بترجع القايمة نفسها، مش علامة على صف.' },
+    { type: 'h', text: 'UNION مقابل UNION ALL' },
+    { type: 'code', sql: "SELECT customer FROM sales WHERE city = 'Cairo'\nUNION\nSELECT customer FROM sales WHERE city = 'Cairo';" },
+    { type: 'p', text: 'النتيجة 3 صفوف: Aya و Omar و Sara. UNION بتشيل التكرار لوحدها. لو استخدمت UNION ALL هتاخد 12 صف (كل صفوف القاهرة من الاستعلامين)، وده اللي بتستخدمه لما تكون عايز تعد: عدد صفوف الاستعلامين مع بعض.' },
+    { type: 'h', text: 'INTERSECT: المشترك' },
+    { type: 'code', sql: "SELECT customer FROM sales WHERE city = 'Cairo'\nINTERSECT\nSELECT customer FROM sales WHERE category = 'Furniture';" },
+    { type: 'p', text: 'النتيجة Aya و Omar و Sara: عملاء القاهرة اللي اشتروا أثاث. سؤال "مين في المجموعتين" بيتجاوب في أمر واحد.' },
+    { type: 'h', text: 'EXCEPT: المطابقة الحقيقية' },
+    { type: 'p', text: 'لو عندك كشف من البنك ودفاتر عندك، السؤال: أنهي حركات في الكشف ومش في دفاتري؟ ده EXCEPT بالحرف. هنعمل كشف ناقص حركتين ونشوف:' },
+    { type: 'code', sql: "WITH statement AS (\n  SELECT order_id FROM sales\n  EXCEPT\n  SELECT order_id FROM sales WHERE order_id IN (3, 7)\n)\nSELECT order_id FROM sales\nEXCEPT\nSELECT order_id FROM statement;" },
+    { type: 'p', text: 'النتيجة: 3 و 7. الحركتين اللي في الدفاتر ومش في الكشف، في استعلام واحد ومن غير VLOOKUP ولا تدوير بالعين.' },
+    { type: 'h', text: 'قواعد لازم تعرفها' },
+    { type: 'list', items: [
+      'عدد الأعمدة ونوعها لازم يتطابقوا في الاستعلامين. الأسماء مش مهمة، الترتيب هو اللي بيحدد.',
+      'INTERSECT و EXCEPT بيشيلوا التكرار تلقائياً. لو عايز التكرار، ده سؤال تاني (COUNT و GROUP BY).',
+      'الترتيب: ORDER BY بيتكتب مرة واحدة في آخر الاستعلام كله.',
+      'في MySQL مفيش INTERSECT ولا EXCEPT قبل الإصدار 8.0.31؛ البديل JOIN أو NOT EXISTS.'
+    ]},
+    { type: 'note', text: 'قاعدة اختيار: عايز تعرف "مين في الاتنين" → INTERSECT. عايز "اللي في الأول ومش في التاني" → EXCEPT. عايز تجمع القايمتين → UNION ALL، وبعدها GROUP BY لو محتاج تلخيص.' }
+  ],
+  quiz: [
+    { q: 'عايز الحركات اللي في كشف البنك ومش في دفاترك', options: [
+      { text: 'SELECT ... FROM كشف EXCEPT SELECT ... FROM دفاتر', mono: true },
+      { text: 'UNION ALL بين الاتنين', mono: true },
+      { text: 'INTERSECT بين الاتنين', mono: true }
+    ], answer: 0, explain: 'EXCEPT بترجع صفوف الاستعلام الأول اللي مش موجودة في التاني، وده بالظبط سؤال المطابقة.' },
+    { q: 'إيه الفرق بين UNION و UNION ALL؟', options: [
+      { text: 'UNION بتشيل التكرار، UNION ALL بتحتفظ بيه' },
+      { text: 'مفيش فرق' },
+      { text: 'UNION ALL أبطأ دايماً' }
+    ], answer: 0, explain: 'UNION بتعمل DISTINCT على النتيجة، وده شغل زيادة. UNION ALL أسرع وبتحتفظ بكل الصفوف، وبتستخدمها لما تعد أو تجمع.' },
+    { q: 'إيه شرط استخدام INTERSECT بين استعلامين؟', options: [
+      { text: 'نفس عدد الأعمدة ونفس الأنواع بنفس الترتيب' },
+      { text: 'نفس أسماء الأعمدة بالظبط' },
+      { text: 'نفس الجدول' }
+    ], answer: 0, explain: 'المطابقة بالترتيب والنوع مش بالاسم. الأسماء في النتيجة بتتاخد من الاستعلام الأول.' }
+  ],
+  exercises: [
+    { task: 'اعمل مطابقة: أنهي أرقام طلبات في sales ومش في الكشف الناقص', sql: "WITH statement AS (\n  SELECT order_id FROM sales\n  EXCEPT\n  SELECT order_id FROM sales WHERE order_id IN (3, 7)\n)\nSELECT order_id FROM sales\nEXCEPT\nSELECT order_id FROM statement;", why: 'النتيجة 3 و 7: الحركتين الناقصتين. لو الكشف فيه حركة زيادة مش في دفاترك، بتعكس الاستعلامين وتلاقيها.' },
+    { task: 'اعرف عملاء القاهرة اللي اشتروا أثاث، وعملاء القاهرة اللي مشتركوش أثاث', hint: 'INTERSECT للاولى، EXCEPT للتانية', sql: "SELECT customer FROM sales WHERE city = 'Cairo'\nINTERSECT\nSELECT customer FROM sales WHERE category = 'Furniture';\n\nSELECT customer FROM sales WHERE city = 'Cairo'\nEXCEPT\nSELECT customer FROM sales WHERE category = 'Furniture';", why: 'الأولى بترجع Aya و Omar و Sara. التانية بترجع فاضية، وده رد مهم: كل عملاء القاهرة اشتروا أثاث، يعني مفيش عميل "تيك بس" في القاهرة.' }
+  ]
+},
+{
+  id: 'handover',
+  nav: 'سلّم استعلام حد تاني يشغله',
+  title: 'الدرس 17: سلّم استعلام حد تاني يقدر يشغله',
+  subtitle: 'الاستعلام اللي مش مفهوم لغيرك هيتكتب تاني بعد أسبوع، وغالباً بغلط',
+  blocks: [
+    { type: 'p', text: 'الاستعلام مش شغل شخصي زي مسودة على ورقة. حد تاني هيشغله، أو إنت هتشغله بعد شهر وهتكون نسيت ليه عملت JOIN معين. التسليم الجيد مش رفاهية: بيوفر على اللي بعدك ساعة، وبيمنع إنه يعيد كتابة حاجة غلط.' },
+    { type: 'h', text: '1. ابدأ باسم واضح وترويسة بتقول السؤال' },
+    { type: 'code', sql: "-- اسم الاستعلام: إيراد شهري لكل فئة\n-- بيجاوب: إيه إيراد كل فئة في كل شهر 2025؟\n-- الحبيبة: صف = فئة واحدة في شهر واحد\n-- آخر تحديث: 2025-05-01\nSELECT strftime('%Y-%m', order_date) AS month,\n       category,\n       SUM(revenue) AS revenue\nFROM sales\nGROUP BY 1, 2\nORDER BY 1, 2;" },
+    { type: 'p', text: 'الترويسة دي بتجاوب على السؤال اللي بيسأله أي حد بيقرا استعلام غيره: ده بيحسب إيه، وصف واحد فيه معناه إيه. "الحبيبة" أهم سطر في الترويسة.' },
+    { type: 'h', text: '2. أسماء أعمدة تقرا من غير شرح' },
+    { type: 'code', sql: '-- وحش\nSELECT strftime(\'%Y-%m\', order_date), category, SUM(revenue)\nFROM sales GROUP BY 1, 2;\n\n-- كويس\nSELECT strftime(\'%Y-%m\', order_date) AS month,\n       category            AS category,\n       SUM(revenue)        AS revenue_egp\nFROM sales\nGROUP BY 1, 2;' },
+    { type: 'p', text: 'العمود اللي اسمه revenue_egp بيقول الوحدة. العمود اللي اسمه SUM(revenue) بيتقرا في التقرير كـ "SUM(revenue)" ومحدش بيفهمه.' },
+    { type: 'h', text: '3. التقريب والوحدات' },
+    { type: 'code', sql: 'SELECT category,\n       ROUND(SUM(revenue), 0) AS revenue_egp,\n       ROUND(SUM(revenue) / 1000.0, 1) AS revenue_k_egp\nFROM sales\nGROUP BY category\nORDER BY revenue_egp DESC;' },
+    { type: 'p', text: 'النتيجة: Tech بـ 39300 جنيه (39.3 ألف) و Furniture بـ 19700. الرقمين مع بعض 59000، وده إجمالي الجدول كله. لو التقريب في الاستعلام، كل اللي بياخد النتيجة بيشوف نفس الرقم.' },
+    { type: 'h', text: '4. الترتيب الثابت' },
+    { type: 'p', text: 'من غير ORDER BY، قاعدة البيانات مش ملزمة ترجع الصفوف بأي ترتيب معين. النتيجة اللي بتيجي مرة مرتبة ومرة لأ بتخلي المقارنة بين تقريرين مستحيلة. دايماً حط ORDER BY على العمود اللي بيفرّق الصفوف.' },
+    { type: 'h', text: '5. متجيبش SELECT * لحد بياخد نتيجة' },
+    { type: 'list', items: [
+      'SELECT * بتجيب أعمدة مش محتاجها، ولو الجدول اتغير بعد شهر النتيجة تتغير من غير ما حد يطلب.',
+      'حدد الأعمدة اللي التقرير محتاجها بس، وبالترتيب اللي هيظهر بيه.',
+      'لو النتيجة رايحة لـ Excel أو Power BI، الأعمدة المحددة دي هي اللي هتتحول لجدول هناك.',
+      'الصيغة اللي بتنسخها من الاستعلام للـ Excel: نتيجة منسوخة كقيم مش معادلات، فحط عمود التاريخ والوحدة في الترويسة.'
+    ]},
+    { type: 'note', text: 'اختبار التسليم: ادّي الاستعلام لزميل ما شافش الداتا، واسأله "ده بيجاوب على إيه؟". لو عرف من الترويسة والأسماء، يبقى جاهز. لو سأل، عدّل الترويسة مش تشرحله شفهياً.' }
+  ],
+  quiz: [
+    { q: 'إيه أهم حاجة تتكتب في ترويسة الاستعلام؟', options: [
+      { text: 'اسم من كتبه' },
+      { text: 'السؤال اللي بيجاوبه، ومعنى الصف الواحد (الحبيبة)' },
+      { text: 'تاريخ إنشاء قاعدة البيانات' }
+    ], answer: 1, explain: 'الحبيبة هي اللي بتحدد كل حاجة بعدها: لو الصف معناه فئة-شهر، فمفيش مجموع على مستوى الفئة إلا بتجميع تاني. من غيرها القراءة بتبقى تخمين.' },
+    { q: 'ليه بنكتب ORDER BY في استعلام بيتسلّم؟', options: [
+      { text: 'لأن من غيرها قاعدة البيانات مش ملزمة بأي ترتيب، والمقارنة بين تقريرين تبقى مستحيلة' },
+      { text: 'لأن ORDER BY بتسرع الاستعلام' },
+      { text: 'عشان الأرقام تطلع أدق' }
+    ], answer: 0, explain: 'الترتيب جزء من معنى التقرير لما حد بيقارن نسختين. من غيره النتيجة صحيحة لكن مش ثابتة.' },
+    { q: 'إيه مشكلة SELECT * في استعلام بيتسلّم؟', options: [
+      { text: 'بتجيب أعمدة مش محتاجها، والنتيجة تتغير لو الجدول اتعدل' },
+      { text: 'مفيش مشكلة، دي أسهل' },
+      { text: 'بتخلي الاستعلام يشتغل في SQLite بس' }
+    ], answer: 0, explain: 'الأعمدة الزايدة بتغرق التقرير، ولو حد ضاف عمود للجدول النتيجة تتغير من غير طلب. حدد اللي محتاجه بالاسم.' }
+  ],
+  exercises: [
+    { task: 'اكتب استعلام إيراد شهري لكل فئة بترويسة وأسماء أعمدة واضحة', sql: "-- بيجاوب: إيراد كل فئة في كل شهر 2025\n-- الحبيبة: صف = فئة في شهر واحد\nSELECT strftime('%Y-%m', order_date) AS month,\n       category AS category,\n       SUM(revenue) AS revenue_egp\nFROM sales\nGROUP BY 1, 2\nORDER BY 1, 2;", why: 'النتيجة 8 صفوف (فئتين × 4 شهور). لاحظ إن كل عمود ليه اسم بيقرا، والترتيب ثابت، ومفيش SELECT *.' },
+    { task: 'أضف عمود بالآلاف مقرّب لرقم واحد بعد العلامة، ورتب من الأعلى', sql: "SELECT category,\n       ROUND(SUM(revenue), 0) AS revenue_egp,\n       ROUND(SUM(revenue) / 1000.0, 1) AS revenue_k_egp\nFROM sales\nGROUP BY category\nORDER BY revenue_egp DESC;", why: 'Tech 39300 (39.3 ألف) و Furniture 19700 (19.7 ألف). التقريب والوحدة في الاستعلام معناه إن كل من ياخد النتيجة ياخدها بنفس الشكل.' }
+  ]
+},
+{
   id: 'capstone',
   nav: '🏆 المشروع النهائي',
   title: 'الدرس 10: المشروع النهائي : حلل بيانات حقيقية وارفعها GitHub',
